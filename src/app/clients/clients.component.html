@@ -1,0 +1,192 @@
+<div class="clients-container">
+  <div class="clients-header">
+    <i class="bi bi-people-fill"></i>
+    <h1>Gestion des Clients</h1>
+  </div>
+
+  <!-- Search Bar -->
+  <div class="search-section">
+    <div class="search-bar">
+      <i class="bi bi-search"></i>
+      <input
+        type="text"
+        placeholder="Rechercher un client..."
+        [(ngModel)]="searchTerm"
+        (input)="searchClients()"
+      >
+    </div>
+    <button class="btn-add-client" (click)="openAddModal()">
+      <i class="bi bi-plus-circle"></i>
+      Nouveau Client
+    </button>
+  </div>
+
+  <!-- Table -->
+  <div class="table-container">
+    <table class="clients-table">
+      <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nom</th>
+        <th>Email</th>
+        <th>Actions</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let client of filteredClients" class="table-row">
+        <td>{{ client.id }}</td>
+        <td>
+          <div class="client-name">
+            <div class="avatar">{{ client.nom.charAt(0).toUpperCase() }}</div>
+            <span>{{ client.nom }}</span>
+          </div>
+        </td>
+        <td>{{ client.email }}</td>
+        <td>
+          <div class="action-buttons">
+            <button class="btn-icon btn-edit" (click)="openEditModal(client)" title="Modifier">
+              <i class="bi bi-pencil-square"></i>
+            </button>
+            <button class="btn-icon btn-delete" (click)="deleteClient(client.id)" title="Supprimer">
+              <i class="bi bi-trash3"></i>
+            </button>
+            <button class="btn-icon btn-accounts" (click)="viewAccounts(client.id)" title="Voir les comptes">
+              <i class="bi bi-wallet2"></i>
+            </button>
+          </div>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Modal Edit Client -->
+<div class="modal-overlay" *ngIf="showEditModal" (click)="closeEditModal()">
+  <div class="modal-container" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <div class="modal-title">
+        <i class="bi bi-person-fill-gear"></i>
+        <h2>Modifier le Client</h2>
+      </div>
+      <button class="btn-close" (click)="closeEditModal()">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <form [formGroup]="editForm" (ngSubmit)="saveClient()">
+
+        <!-- Avatar Preview -->
+        <div class="avatar-section">
+          <div class="avatar-large">{{ editForm.get('nom')?.value?.charAt(0).toUpperCase() || 'C' }}</div>
+          <p class="avatar-label">Photo de profil</p>
+        </div>
+
+        <!-- Form Fields -->
+        <div class="form-group">
+          <label>
+            <i class="bi bi-person"></i>
+            Nom complet
+          </label>
+          <input
+            type="text"
+            formControlName="nom"
+            placeholder="Entrez le nom du client"
+            class="form-input"
+          >
+        </div>
+
+        <div class="form-group">
+          <label>
+            <i class="bi bi-envelope"></i>
+            Adresse email
+          </label>
+          <input
+            type="email"
+            formControlName="email"
+            placeholder="exemple@email.com"
+            class="form-input"
+          >
+        </div>
+
+
+        <!-- Modal Footer -->
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" (click)="closeEditModal()">
+            <i class="bi bi-x-circle"></i>
+            Annuler
+          </button>
+          <button type="submit" class="btn-primary" [disabled]="editForm.invalid">
+            <i class="bi bi-check-circle"></i>
+            Enregistrer
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Add Client (similaire) -->
+<div class="modal-overlay" *ngIf="showAddModal" (click)="closeAddModal()">
+  <div class="modal-container" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <div class="modal-title">
+        <i class="bi bi-person-plus-fill"></i>
+        <h2>Nouveau Client</h2>
+      </div>
+      <button class="btn-close" (click)="closeAddModal()">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <form [formGroup]="addForm" (ngSubmit)="addClient()">
+
+        <div class="avatar-section">
+          <div class="avatar-large">+</div>
+          <p class="avatar-label">Nouveau client</p>
+        </div>
+
+        <div class="form-group">
+          <label>
+            <i class="bi bi-person"></i>
+            Nom complet
+          </label>
+          <input
+            type="text"
+            formControlName="nom"
+            placeholder="Entrez le nom du client"
+            class="form-input"
+          >
+        </div>
+
+        <div class="form-group">
+          <label>
+            <i class="bi bi-envelope"></i>
+            Adresse email
+          </label>
+          <input
+            type="email"
+            formControlName="email"
+            placeholder="exemple@email.com"
+            class="form-input"
+          >
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" (click)="closeAddModal()">
+            <i class="bi bi-x-circle"></i>
+            Annuler
+          </button>
+          <button type="submit" class="btn-primary" [disabled]="addForm.invalid">
+            <i class="bi bi-plus-circle"></i>
+            Créer
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,120 @@
+<div class="dashboard-container">
+  <div class="dashboard-content">
+
+    <!-- Header -->
+    <div class="dashboard-header">
+      <h1 class="dashboard-title">
+        <i class="bi bi-bar-chart-line"></i>
+        Tableau de Bord
+      </h1>
+      <p class="dashboard-subtitle">Statistiques et aperçu en temps réel</p>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+      <div class="stat-card" *ngFor="let stat of stats">
+        <div class="stat-card-header" [ngClass]="stat.colorClass">
+          <div class="stat-header-content">
+            <i [class]="stat.icon"></i>
+            <div class="stat-badge" [ngClass]="stat.isPositive ? 'positive' : 'negative'">
+              <i [class]="stat.isPositive ? 'bi bi-arrow-up-right' : 'bi bi-arrow-down-right'"></i>
+              {{ stat.change }}
+            </div>
+          </div>
+          <div class="stat-info">
+            <p class="stat-label">{{ stat.title }}</p>
+            <p class="stat-value">{{ stat.value }}</p>
+            <p class="stat-subtitle" *ngIf="stat.subtitle">{{ stat.subtitle }}</p>
+          </div>
+        </div>
+        <div class="stat-card-line"></div>
+      </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="charts-grid">
+
+      <!-- Pie Chart -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <i class="bi bi-pie-chart"></i>
+          <h2>Répartition des Comptes</h2>
+        </div>
+
+        <div class="pie-chart-container">
+          <div class="donut-chart">
+            <svg viewBox="0 0 100 100" class="donut-svg">
+              <circle cx="50" cy="50" r="40" fill="none" stroke="#e5e7eb" stroke-width="15"/>
+              <circle cx="50" cy="50" r="40" fill="none" stroke="#ef4444" stroke-width="15"
+                      stroke-dasharray="125.6 251.2" stroke-dashoffset="0" class="donut-segment"/>
+              <circle cx="50" cy="50" r="40" fill="none" stroke="#6b7280" stroke-width="15"
+                      stroke-dasharray="125.6 251.2" stroke-dashoffset="-125.6" class="donut-segment"/>
+            </svg>
+            <div class="donut-center">
+              <p class="donut-value">{{ totalComptes }}</p>
+              <p class="donut-label">Comptes</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="account-types">
+          <div class="account-type-item" *ngFor="let type of accountTypes">
+            <div class="account-type-info">
+              <div class="account-type-color" [ngClass]="type.colorClass"></div>
+              <span class="account-type-name">{{ type.type }}</span>
+            </div>
+            <div class="account-type-stats">
+              <p class="account-type-count">{{ type.count }}</p>
+              <p class="account-type-percentage">{{ type.percentage }}%</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bar Chart -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <i class="bi bi-bar-chart-fill"></i>
+          <h2>Solde par Client</h2>
+        </div>
+
+        <div class="bar-chart">
+          <div class="bar-item" *ngFor="let client of clientBalances">
+            <div class="bar-info">
+              <span class="bar-label">{{ client.name }}</span>
+              <span class="bar-amount">{{ client.balance | number:'1.0-0' }} MAD</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" [style.width.%]="(client.balance / maxBalance) * 100">
+                <div class="bar-shine"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="max-balance-card">
+          <p class="max-balance-label">Solde le plus élevé</p>
+          <p class="max-balance-value">{{ maxBalance | number:'1.0-0' }} MAD</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Footer Stats -->
+    <div class="footer-stats">
+      <div class="footer-stat-card blue">
+        <p class="footer-stat-label">Transactions du mois</p>
+        <p class="footer-stat-value">124</p>
+      </div>
+      <div class="footer-stat-card green">
+        <p class="footer-stat-label">Nouveaux clients</p>
+        <p class="footer-stat-value">+2</p>
+      </div>
+      <div class="footer-stat-card purple">
+        <p class="footer-stat-label">Croissance</p>
+        <p class="footer-stat-value">+15.2%</p>
+      </div>
+    </div>
+
+  </div>
+</div>

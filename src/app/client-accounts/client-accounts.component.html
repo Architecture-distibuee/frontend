@@ -1,0 +1,150 @@
+<div class="accounts-container">
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-state">
+    <div class="spinner-wrapper">
+      <div class="spinner-blue"></div>
+      <p class="loading-text">Chargement des données...</p>
+    </div>
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="errorMessage && !loading" class="error-alert">
+    <i class="bi bi-exclamation-triangle-fill"></i>
+    <div>
+      <strong>Erreur:</strong> {{ errorMessage }}
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div *ngIf="!loading && client" class="content-wrapper">
+
+    <!-- Client Info Card -->
+    <div class="client-info-card">
+      <div class="client-hero">
+        <div class="client-avatar-large">
+          {{ getClientInitial() }}
+        </div>
+        <div class="client-main-info">
+          <h1 class="client-name">{{ client.nom }}</h1>
+          <p class="client-email">
+            <i class="bi bi-envelope-fill"></i>
+            {{ client.email }}
+          </p>
+          <div class="client-id-badge">
+            <i class="bi bi-person-badge"></i>
+            ID: {{ client.id }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Accounts Section -->
+    <div class="section-header">
+      <div class="header-left">
+        <i class="bi bi-wallet2"></i>
+        <h2>Comptes Bancaires</h2>
+      </div>
+      <div class="accounts-count-badge">
+        {{ comptes.length }} compte(s)
+      </div>
+    </div>
+
+    <!-- No Accounts -->
+    <div *ngIf="comptes.length === 0" class="no-accounts">
+      <i class="bi bi-inbox"></i>
+      <h3>Aucun compte bancaire</h3>
+      <p>Ce client n'a pas encore de compte bancaire.</p>
+    </div>
+
+    <!-- Accounts Grid -->
+    <div class="accounts-grid" *ngIf="comptes.length > 0">
+
+      <!-- Account Card -->
+      <div *ngFor="let compte of comptes"
+           class="account-card"
+           [ngClass]="compte.type === 'COURANT' ? 'card-current' : 'card-saving'">
+
+        <!-- Card Glow Effect -->
+        <div class="card-glow"></div>
+
+        <!-- Card Header -->
+        <div class="card-header">
+          <div class="account-type-badge">
+            <i [class]="compte.type === 'COURANT' ? 'bi bi-credit-card-fill' : 'bi bi-piggy-bank-fill'"></i>
+            <span>{{ compte.type === 'COURANT' ? 'Compte Courant' : 'Compte Épargne' }}</span>
+          </div>
+          <div class="status-badge">
+            <span class="pulse-dot"></span>
+            {{ compte.status || 'ACTIF' }}
+          </div>
+        </div>
+
+        <!-- Card Body -->
+        <div class="card-body">
+
+          <!-- Account ID -->
+          <div class="info-section">
+            <label>ID du compte</label>
+            <div class="account-id">{{ compte.id }}</div>
+          </div>
+
+          <!-- Balance -->
+          <div class="balance-section">
+            <label>Solde disponible</label>
+            <div class="balance-display">
+              <span class="balance-amount">{{ compte.balance | number:'1.2-2' }}</span>
+              <span class="balance-currency">MAD</span>
+            </div>
+          </div>
+
+          <!-- Creation Date -->
+          <div class="date-section">
+            <i class="bi bi-calendar-event"></i>
+            <span>Créé le {{ compte.createdAt | date:'dd/MM/yyyy' }}</span>
+          </div>
+
+          <!-- Overdraft (Compte Courant) -->
+          <div *ngIf="compte.type === 'COURANT' && compte.overDraft" class="feature-box box-current">
+            <i class="bi bi-shield-check"></i>
+            <div class="feature-content">
+              <span class="feature-label">Découvert autorisé</span>
+              <span class="feature-value">{{ compte.overDraft | number:'1.2-2' }} MAD</span>
+            </div>
+          </div>
+
+          <!-- Interest Rate (Compte Épargne) -->
+          <div *ngIf="compte.type === 'EPARGNE' && compte.interestRate" class="feature-box box-saving">
+            <i class="bi bi-graph-up-arrow"></i>
+            <div class="feature-content">
+              <span class="feature-label">Taux d'intérêt</span>
+              <span class="feature-value">{{ compte.interestRate }}% / an</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Card Footer -->
+        <div class="card-footer">
+          <button class="btn-details" (click)="viewDetails(compte)">
+            <i class="bi bi-eye-fill"></i>
+            <span>Voir les détails et opérations</span>
+            <i class="bi bi-arrow-right"></i>
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Back Button -->
+    <div class="back-section">
+      <button class="btn-back" (click)="goBack()">
+        <i class="bi bi-arrow-left-circle"></i>
+        Retour à la liste des clients
+      </button>
+    </div>
+
+  </div>
+
+</div>
